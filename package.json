@@ -1,13 +1,13 @@
 {
   "name": "crp",
   "version": "1.0.0",
-  "description": "Cooking Recipe Planner - Zufälliger Rezept-Generator",
+  "description": "Cooking Recipe Planner - Web App",
   "type": "module",
-  "main": "dist/index.js",
+  "main": "dist/server.js",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsc && node dist/index.js"
+    "start": "node dist/server.js",
+    "dev": "tsc && node dist/server.js"
   },
   "repository": {
     "type": "git",
@@ -17,8 +17,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@types/express": "^5.0.6",
     "@types/node": "^25.2.3",
     "@types/readline-sync": "^1.4.8",
+    "express": "^5.2.1",
     "readline-sync": "^1.4.10",
     "typescript": "^5.9.3"
   }

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRP - Cooking Recipe Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="header__logo">CRP</h1>
+      <p class="header__tagline">Cooking Recipe Planner</p>
+    </div>
+  </header>
+
+  <!-- Hero / Random Recipe -->
+  <section class="hero">
+    <div class="hero__content">
+      <h2 class="hero__title">Was kochst du heute?</h2>
+      <p class="hero__subtitle">Lass dich von einem zufälligen Rezept inspirieren</p>
+      <button class="btn btn--primary btn--lg" id="btn-random">Überrasch mich!</button>
+    </div>
+  </section>
+
+  <!-- Random Recipe Result -->
+  <section class="random-result hidden" id="random-result">
+    <div class="container">
+      <div class="recipe-detail" id="random-detail"></div>
+    </div>
+  </section>
+
+  <!-- Action Bar -->
+  <section class="action-bar">
+    <div class="container">
+      <div class="action-bar__inner">
+        <h2 class="action-bar__title" id="recipe-count">Alle Rezepte</h2>
+        <button class="btn btn--primary" id="btn-add">+ Neues Rezept</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recipe Grid -->
+  <section class="container">
+    <div class="recipe-grid" id="recipe-grid">
+      <!-- Cards inserted by JS -->
+    </div>
+    <div class="empty-state hidden" id="empty-state">
+      <div class="empty-state__icon">&#127859;</div>
+      <h3>Noch keine Rezepte</h3>
+      <p>Füge dein erstes Rezept hinzu und starte deine Sammlung!</p>
+    </div>
+  </section>
+
+  <!-- Add Recipe Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal">
+      <div class="modal__header">
+        <h2>Neues Rezept</h2>
+        <button class="modal__close" id="btn-modal-close">&times;</button>
+      </div>
+      <form class="modal__form" id="recipe-form">
+        <div class="form-group">
+          <label for="recipe-title">Rezeptname</label>
+          <input type="text" id="recipe-title" placeholder="z.B. Spaghetti Bolognese" required>
+        </div>
+        <div class="form-group">
+          <label for="recipe-servings">Portionen</label>
+          <input type="number" id="recipe-servings" min="1" value="2" required>
+        </div>
+
+        <div class="form-group">
+          <label>Zutaten</label>
+          <div id="ingredients-list">
+            <div class="ingredient-row">
+              <input type="number" placeholder="Menge" class="ing-amount" step="any" required>
+              <input type="text" placeholder="Einheit" class="ing-unit" required>
+              <input type="text" placeholder="Zutat" class="ing-name" required>
+              <button type="button" class="btn-icon btn-remove-ing" title="Entfernen">&times;</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="btn-add-ingredient">+ Zutat</button>
+        </div>
+
+        <div class="form-group">
+          <label for="recipe-instructions">Zubereitung</label>
+          <textarea id="recipe-instructions" rows="4" placeholder="Beschreibe die Zubereitung..." required></textarea>
+        </div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="btn-cancel">Abbrechen</button>
+          <button type="submit" class="btn btn--primary">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Recipe Detail Modal -->
+  <div class="modal-overlay hidden" id="detail-overlay">
+    <div class="modal modal--detail">
+      <div class="modal__header">
+        <h2 id="detail-title"></h2>
+        <button class="modal__close" id="btn-detail-close">&times;</button>
+      </div>
+      <div class="recipe-detail" id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-overlay hidden" id="confirm-overlay">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <h2>Rezept löschen?</h2>
+      </div>
+      <p class="confirm-text" id="confirm-text"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="btn-confirm-cancel">Abbrechen</button>
+        <button class="btn btn--danger" id="btn-confirm-delete">Löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>CRP - Cooking Recipe Planner</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
