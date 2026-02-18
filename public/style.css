@@ -408,6 +408,7 @@ h1, h2, h3, h4 {
 }
 .form-group input[type="text"],
 .form-group input[type="number"],
+.form-group input[type="url"],
 .form-group textarea {
   width: 100%;
   padding: 0.625rem 0.875rem;
@@ -454,6 +455,59 @@ h1, h2, h3, h4 {
   padding: 1rem 1.5rem;
   color: var(--color-text-muted);
   margin: 0;
+}
+
+/* ============================================
+   Import UI
+   ============================================ */
+.action-bar__buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin: 0.4rem 0 0;
+}
+.import-loading {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-text-muted);
+}
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.import-error {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--color-danger);
+}
+.import-preview {
+  padding: 0 0 1rem;
+}
+.import-preview__title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+.import-preview__badge {
+  display: inline-block;
+  background: var(--color-secondary);
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
 }
 
 /* ============================================

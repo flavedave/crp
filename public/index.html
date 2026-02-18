@@ -38,7 +38,10 @@
     <div class="container">
       <div class="action-bar__inner">
         <h2 class="action-bar__title" id="recipe-count">Alle Rezepte</h2>
-        <button class="btn btn--primary" id="btn-add">+ Neues Rezept</button>
+        <div class="action-bar__buttons">
+          <button class="btn btn--outline" id="btn-import">&#128279; URL importieren</button>
+          <button class="btn btn--primary" id="btn-add">+ Neues Rezept</button>
+        </div>
       </div>
     </div>
   </section>
@@ -119,6 +122,55 @@
       <div class="modal__actions">
         <button class="btn btn--ghost" id="btn-confirm-cancel">Abbrechen</button>
         <button class="btn btn--danger" id="btn-confirm-delete">Löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Modal -->
+  <div class="modal-overlay hidden" id="import-overlay">
+    <div class="modal modal--detail">
+      <div class="modal__header">
+        <h2>Rezept importieren</h2>
+        <button class="modal__close" id="btn-import-close">&times;</button>
+      </div>
+      <div class="modal__form">
+        <!-- Step 1: URL eingeben -->
+        <div id="import-step-url">
+          <div class="form-group">
+            <label for="import-url">Rezept-URL</label>
+            <input type="url" id="import-url" placeholder="z.B. https://www.chefkoch.de/rezepte/...">
+            <p class="form-hint">Funktioniert mit Chefkoch, AllRecipes, BBC Good Food und vielen weiteren Seiten.</p>
+          </div>
+          <div class="modal__actions">
+            <button class="btn btn--ghost" id="btn-import-cancel">Abbrechen</button>
+            <button class="btn btn--primary" id="btn-import-fetch">Rezept laden</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Preview -->
+        <div id="import-step-preview" class="hidden">
+          <div class="import-preview" id="import-preview"></div>
+          <div class="modal__actions">
+            <button class="btn btn--ghost" id="btn-import-back">Zurück</button>
+            <button class="btn btn--primary" id="btn-import-save">Speichern</button>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="import-loading" class="hidden">
+          <div class="import-loading">
+            <div class="spinner"></div>
+            <p>Rezept wird geladen...</p>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div id="import-error" class="hidden">
+          <div class="import-error">
+            <p id="import-error-text"></p>
+            <button class="btn btn--outline" id="btn-import-retry">Nochmal versuchen</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

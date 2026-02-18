@@ -17,6 +17,7 @@ const recipeCount = document.getElementById("recipe-count");
 const modalOverlay = document.getElementById("modal-overlay");
 const detailOverlay = document.getElementById("detail-overlay");
 const confirmOverlay = document.getElementById("confirm-overlay");
+const importOverlay = document.getElementById("import-overlay");
 const randomResult = document.getElementById("random-result");
 const randomDetail = document.getElementById("random-detail");
 
@@ -47,6 +48,17 @@ async function createRecipe(data) {
 async function removeRecipe(id) {
   const res = await fetch(`${API}/${id}`, { method: "DELETE" });
   return res.json();
+}
+
+async function importRecipeFromUrl(url) {
+  const res = await fetch(`${API}/import`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Import fehlgeschlagen");
+  return data;
 }
 
 // ============================================
@@ -229,9 +241,11 @@ document.getElementById("btn-modal-close").addEventListener("click", () => close
 document.getElementById("btn-cancel").addEventListener("click", () => closeModal(modalOverlay));
 document.getElementById("btn-detail-close").addEventListener("click", () => closeModal(detailOverlay));
 document.getElementById("btn-confirm-cancel").addEventListener("click", () => closeModal(confirmOverlay));
+document.getElementById("btn-import-close").addEventListener("click", () => closeModal(importOverlay));
+document.getElementById("btn-import-cancel").addEventListener("click", () => closeModal(importOverlay));
 
 // Close modal on overlay click
-[modalOverlay, detailOverlay, confirmOverlay].forEach((overlay) => {
+[modalOverlay, detailOverlay, confirmOverlay, importOverlay].forEach((overlay) => {
   overlay.addEventListener("click", (e) => {
     if (e.target === overlay) closeModal(overlay);
   });
@@ -287,10 +301,100 @@ document.getElementById("btn-confirm-delete").addEventListener("click", async ()
   }
 });
 
+// ============================================
+// Import Flow
+// ============================================
+
+let importedRecipeData = null;
+
+function showImportStep(step) {
+  ["import-step-url", "import-step-preview", "import-loading", "import-error"].forEach((id) => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById(step).classList.remove("hidden");
+}
+
+// Open import modal
+document.getElementById("btn-import").addEventListener("click", () => {
+  document.getElementById("import-url").value = "";
+  importedRecipeData = null;
+  showImportStep("import-step-url");
+  openModal(importOverlay);
+  document.getElementById("import-url").focus();
+});
+
+// Fetch recipe from URL
+document.getElementById("btn-import-fetch").addEventListener("click", async () => {
+  const url = document.getElementById("import-url").value.trim();
+  if (!url) return;
+
+  showImportStep("import-loading");
+
+  try {
+    const data = await importRecipeFromUrl(url);
+    importedRecipeData = data;
+
+    // Render preview
+    const preview = document.getElementById("import-preview");
+    preview.innerHTML = `
+      <span class="import-preview__badge">Importiert</span>
+      <h3 class="import-preview__title">${escapeHtml(data.title)}</h3>
+      <div class="recipe-detail__meta">
+        <span>&#127860; ${data.servings} Portionen</span>
+        <span>&#129476; ${data.ingredients.length} Zutaten</span>
+      </div>
+      <div class="recipe-detail__section">
+        <h3>Zutaten</h3>
+        <ul class="recipe-detail__ingredients">
+          ${data.ingredients
+            .map((i) => `<li>${i.amount ? i.amount : ""} ${escapeHtml(i.unit)} ${escapeHtml(i.name)}</li>`)
+            .join("")}
+        </ul>
+      </div>
+      <div class="recipe-detail__section">
+        <h3>Zubereitung</h3>
+        <div class="recipe-detail__instructions">${escapeHtml(data.instructions)}</div>
+      </div>
+    `;
+    showImportStep("import-step-preview");
+  } catch (err) {
+    document.getElementById("import-error-text").textContent = err.message;
+    showImportStep("import-error");
+  }
+});
+
+// Back to URL step
+document.getElementById("btn-import-back").addEventListener("click", () => {
+  showImportStep("import-step-url");
+});
+
+// Retry after error
+document.getElementById("btn-import-retry").addEventListener("click", () => {
+  showImportStep("import-step-url");
+});
+
+// Save imported recipe
+document.getElementById("btn-import-save").addEventListener("click", async () => {
+  if (!importedRecipeData) return;
+
+  await createRecipe(importedRecipeData);
+  importedRecipeData = null;
+  closeModal(importOverlay);
+  await loadAndRenderRecipes();
+});
+
+// Allow Enter key in URL input to trigger fetch
+document.getElementById("import-url").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    document.getElementById("btn-import-fetch").click();
+  }
+});
+
 // Keyboard: Escape to close modals
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    [modalOverlay, detailOverlay, confirmOverlay].forEach((o) => {
+    [modalOverlay, detailOverlay, confirmOverlay, importOverlay].forEach((o) => {
       if (!o.classList.contains("hidden")) closeModal(o);
     });
   }

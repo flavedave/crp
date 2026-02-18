@@ -6,6 +6,7 @@ import {
   getRandomRecipe,
   listRecipes,
 } from "./recipes.js";
+import { importRecipeFromUrl } from "./importer.js";
 import type { Ingredient } from "./types.js";
 
 const app = express();
@@ -46,6 +47,24 @@ app.post("/api/recipes", (req, res) => {
 
   const recipe = addRecipe(title, ingredients, instructions, servings);
   res.status(201).json(recipe);
+});
+
+// POST import recipe from URL (preview only, does not save)
+app.post("/api/recipes/import", async (req, res) => {
+  const { url } = req.body as { url: string };
+
+  if (!url) {
+    res.status(400).json({ error: "URL ist erforderlich" });
+    return;
+  }
+
+  try {
+    const imported = await importRecipeFromUrl(url);
+    res.json(imported);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Import fehlgeschlagen";
+    res.status(422).json({ error: message });
+  }
 });
 
 // DELETE recipe
